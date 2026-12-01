@@ -1,0 +1,35 @@
+{
+  "youtube_api_key": "",
+  "instagram_posts": {
+    "cookies_raw": "",
+    "fb_dtsg": "",
+    "lsd": "",
+    "csrftoken": ""
+  },
+  "facebook": {
+    "cookies_raw": "",
+    "fb_dtsg": "",
+    "lsd": "",
+    "c_user": "",
+    "xs": "",
+    "browser_engine": "chrome"
+  },
+  "instagram_stories": {
+    "whisper_model": "medium"
+  },
+  "title_cleaning": {
+    "enabled": true,
+    "protected_terms": [
+      "Instagram",
+      "Facebook",
+      "Vantia",
+      "Telepopayán",
+      "Caracol Radio"
+    ],
+    "log_changes": false
+  },
+  "automation": {
+    "headless": false,
+    "extra_scroll_attempts": 60
+  }
+}

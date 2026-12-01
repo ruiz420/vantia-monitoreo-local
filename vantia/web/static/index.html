@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vantia · Monitoreo Social</title>
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/favicon-192.png">
+  <script src="/static/tema.js"></script>      <!-- tema claro/oscuro: va aquí para aplicarse antes de pintar (sin parpadeo) -->
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="vantia-backdrop" aria-hidden="true">
+    <span class="backdrop-orb orb-a"></span>
+    <span class="backdrop-orb orb-b"></span>
+    <span class="backdrop-orb orb-c"></span>
+    <span class="scanline"></span>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark"><img src="/assets/favicon-192.png" alt="Vantia"></div>
+        <div class="brand-copy">
+          <strong>Vantia</strong>
+          <span>Monitoreo inteligente</span>
+        </div>
+      </div>
+
+      <p class="nav-label">Espacio de trabajo</p>
+      <nav class="nav-list">
+        <button class="nav-item" type="button" data-nav-panel="config">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.55v-.1A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.1 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H2.3V9.55h.1A1.7 1.7 0 0 0 4.1 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06L6.56 3.7l.06.06A1.7 1.7 0 0 0 8.5 4.1a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1v-.1h4.05v.1A1.7 1.7 0 0 0 15 4.1a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 8.5a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4.05h-.1A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          <span>Configuración</span>
+        </button>
+        <button class="nav-item" type="button" data-nav-panel="tandas">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m17 16 2 2 3-4"/></svg>
+          <span>Tandas</span>
+        </button>
+        <button class="nav-item" type="button" data-nav-panel="comments">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.4 9.4 0 0 1-4-.9L3 21l1.8-4.5a8.3 8.3 0 1 1 16.2-5Z"/><path d="M8 9h8M8 13h5"/></svg>
+          <span>Comentarios</span>
+        </button>
+        <button class="nav-item" type="button" data-nav-panel="posts">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h7"/></svg>
+          <span>Posts</span>
+        </button>
+        <button class="nav-item" type="button" data-nav-panel="stories">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+          <span>Historias</span>
+        </button>
+        <button class="nav-item" type="button" data-nav-panel="urls">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17a5 5 0 0 1 0-7l2-2a5 5 0 0 1 7 7l-1 1"/><path d="M15 7a5 5 0 0 1 0 7l-2 2a5 5 0 0 1-7-7l1-1"/></svg>
+          <span>Menciones por URL</span>
+        </button>
+        <button class="nav-item" type="button" data-nav-panel="future">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>Próximos módulos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="local-state">
+        <strong><span class="online-dot"></span>Aplicación local</strong>
+        <p>Los archivos y credenciales permanecen en este equipo.</p>
+        <p id="appVersionTag">Versión —</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="sectionEyebrow">Extracción</p>
+          <h1 id="sectionTitle">Social Media Extractor</h1>
+          <p class="topbar-subtitle" id="sectionSubtitle">Captura y exporta conversaciones por plataforma.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema claro / oscuro">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          </button>
+          <span class="signal-chip">● Sistema local activo</span>
+          <div class="local-pill">127.0.0.1 · entorno local</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="app-panel" data-panel="config">
+          <div class="panel-intro">
+            <div>
+              <h2>Configuración y accesos</h2>
+              <p>Centraliza las llaves, sesiones y modelos que utilizan los extractores. Estos valores normalmente se configuran una sola vez.</p>
+            </div>
+            <span class="section-tag">Solo en este equipo</span>
+          </div>
+
+          <div class="config-grid">
+            <section class="card span-2" id="cuentasCard">
+              <div class="card-heading"><h2>Cuentas conectadas</h2><span class="section-tag">Inicio de sesión</span></div>
+              <p class="card-copy">Pulsa <strong>Conectar</strong>: se abre la red social, inicias sesión como siempre y la app lo detecta y guarda todo sola. No hay que copiar cookies ni abrir otras ventanas.</p>
+              <p class="hint">Si Instagram o Facebook no te dejan entrar (piden captcha y luego dicen que no encuentran la cuenta), usa <strong>Con Firefox</strong>: abre tu Firefox normal para iniciar sesión.</p>
+              <div class="cuentas-grid" id="cuentasGrid">
+                <article class="cuenta" data-cuenta="youtube">
+                  <div class="cuenta-head">
+                    <div class="session-icon">YT</div>
+                    <div><strong>YouTube</strong><p class="cuenta-detalle">Usa una clave de API, no inicio de sesión.</p></div>
+                    <span class="cuenta-badge" id="cuentaBadge-youtube">Revisando...</span>
+                  </div>
+                  <input id="cfgYoutubeKey" type="password" placeholder="Pegar aquí la clave de API de YouTube" autocomplete="off" />
+                  <div class="actions compact-actions">
+                    <button class="secondary" id="cuentaYoutubeGuardar" type="button">Guardar clave</button>
+                    <button class="secondary cuenta-quitar" data-desconectar="youtube" type="button">Quitar</button>
+                  </div>
+                  <details class="cuenta-ayuda">
+                    <summary>¿Cómo consigo la clave?</summary>
+                    <ol>
+                      <li>Entra a console.cloud.google.com con una cuenta de Google y crea un proyecto.</li>
+                      <li>En «APIs y servicios → Biblioteca», activa <strong>YouTube Data API v3</strong>.</li>
+                      <li>En «Credenciales → Crear credenciales → Clave de API», copia la clave y pégala aquí.</li>
+                    </ol>
+                  </details>
+                </article>
+              </div>
+              <p class="hint" id="cuentasStatus"></p>
+            </section>
+
+            <section class="card span-2">
+              <div class="card-heading"><h2>Ajustes generales</h2><span class="section-tag">Extracción</span></div>
+
+              <div class="row">
+                <div>
+                  <label>Modo navegador</label>
+                  <select id="cfgHeadless">
+                    <option value="false">Visible, más compatible</option>
+                    <option value="true">Invisible/headless, experimental</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Intentos automáticos de scroll</label>
+                  <input id="cfgScrolls" type="number" min="10" value="60" />
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label>Seguidores de quien comenta (Instagram y Facebook)</label>
+                  <select id="cfgSeguidoresComentaristas">
+                    <option value="true">Sí, leerlos sin iniciar sesión</option>
+                    <option value="false">No leerlos</option>
+                  </select>
+                  <p class="hint">Después de capturar los comentarios, abre el perfil público de cada comentarista en un navegador aparte y sin sesión: tu cuenta no se usa, así que no se arriesga. Si el cliente no tiene anotados los seguidores de su cuenta de Instagram, también los lee para la audiencia de sus posts. Si la red deja de mostrar perfiles, se detiene y lo avisa; en Facebook los perfiles personales casi nunca muestran la cifra.</p>
+                </div>
+                <div>
+                  <label>Máximo de perfiles por captura</label>
+                  <input id="cfgTopeSeguidores" type="number" min="0" value="150" />
+                  <p class="hint">Perfiles nuevos que se visitan en cada captura (3 a la vez, unos 3 segundos por perfil). Pon <b>0</b> para leer <b>todas</b> las cuentas. Los ya leídos se recuerdan 7 días, y lo que falte se puede completar después con «completar seguidores» en Resultados.</p>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label>Recomendar carga manual hasta (contenidos por cliente)</label>
+                  <input id="cfgUmbralManual" type="number" min="0" value="3" />
+                  <p class="hint">Al terminar una tanda, si el Excel de un cliente tiene esta cantidad de historias + posts o menos, se recomienda subirlo a mano (el Excel se genera igual). 0 = no avisar.</p>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label>Estado de configuración</label>
+                  <div class="hint status-box" id="cfgStatus">Cargando configuración...</div>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label class="checkbox-label">
+                    <input id="cfgTitleCleaningEnabled" type="checkbox" checked />
+                    Limpiar títulos automáticamente
+                  </label>
+                  <p class="hint">Corrige espacios, ruido de OCR, tildes comunes y redacción básica sin inventar información.</p>
+                </div>
+                <div>
+                  <label>Términos protegidos adicionales</label>
+                  <textarea id="cfgTitleProtectedTerms" placeholder="Uno por línea: marcas, clientes, medios, personas..."></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="card span-2" id="plantillaExcelCard">
+              <div class="card-heading"><h2>Plantilla del Excel</h2><span class="section-tag">Formato de salida</span></div>
+              <p class="card-copy">Vantia siempre genera el Excel estándar («Mention Data Export», 129 columnas). Si tu empresa necesita otro formato, define aquí una plantilla: en cada captura se crea además una copia «… - <i>nombre de la plantilla</i>.xlsx» con tus columnas, tu encabezado y tu formato de fecha.</p>
+              <div class="row">
+                <div>
+                  <label>Estado</label>
+                  <div class="hint status-box" id="plantillaEstado">Cargando...</div>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label for="plantillaJson">Plantilla (JSON)</label>
+                  <textarea id="plantillaJson" rows="16" spellcheck="false" style="font-family: Consolas, monospace; width: 100%"></textarea>
+                  <p class="hint">Cada columna lleva un «titulo» y un «campo» (un dato de la captura) o un «valor» fijo; «valores» reemplaza contenidos (p. ej. {"news": "Prensa"}). En el «encabezado» puedes usar {query_name}, {query_id}, {project_id}, {inicio}, {fin}, {total} y {rango}. «formato_fecha»: %d día, %m mes, %Y año, %H hora, %M minutos.</p>
+                  <details><summary>Campos disponibles</summary><p class="hint" id="plantillaCampos"></p></details>
+                </div>
+              </div>
+              <div class="row">
+                <div style="display:flex; gap:8px; flex-wrap:wrap">
+                  <button id="plantillaEjemploBtn" class="secondary" type="button">Cargar ejemplo</button>
+                  <button id="plantillaGuardarBtn" class="primary-btn" type="button">Guardar plantilla</button>
+                  <button id="plantillaQuitarBtn" class="secondary" type="button">Volver solo al estándar</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card span-2">
+              <div class="card-heading"><h2>Historias · análisis local</h2><span class="section-tag">OCR y audio</span></div>
+              <p class="card-copy">Configura la transcripción de audio para las Historias. El análisis de texto en imagen/video usa OCR local (RapidOCR y, de respaldo, Tesseract si está instalado), sin necesitar un modelo de visión externo.</p>
+              <div class="row">
+                <div>
+                  <label>Modelo Whisper local</label>
+                  <select id="cfgStoriesWhisperModel">
+                    <option value="tiny">tiny, el más rápido (menos preciso)</option>
+                    <option value="base">base, rápido, falla con nombres propios</option>
+                    <option value="small">small, buen equilibrio</option>
+                    <option value="medium">medium, recomendado (el más preciso en pruebas)</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="card span-2">
+              <div class="card-heading"><h2>Clientes configurados</h2><span class="section-tag">Datos automáticos</span></div>
+              <p class="card-copy">Guarda los datos fijos por cliente. El Project Id es único del cliente; Query Id y Query Name sí se guardan por red social.</p>
+              <div class="row">
+                <div>
+                  <label>Cliente existente</label>
+                  <select id="profileSelector"><option value="">Nuevo cliente...</option></select>
+                </div>
+                <div>
+                  <label>ID interno del cliente</label>
+                  <input id="profileId" placeholder="banco_ejemplo" autocomplete="off" />
+                </div>
+              </div>
+              <label>Nombre visible del cliente</label>
+              <input id="profileName" placeholder="Banco Ejemplo" autocomplete="off" />
+              <label>Project Id del cliente</label>
+              <input id="profileProjectId" placeholder="1998379035" autocomplete="off" />
+              <div class="grid">
+                <section class="card subtle">
+                  <div class="card-heading"><h2>Instagram</h2><span class="section-tag">IG</span></div>
+                  <label>Cuentas de Instagram</label>
+                  <input id="profileIgUsername" placeholder="usuario o URL; varias separadas por coma" autocomplete="off" />
+                  <label>Query Id IG</label>
+                  <input id="profileIgQueryId" autocomplete="off" />
+                  <label>Query Name IG</label>
+                  <input id="profileIgQueryName" placeholder="(SM) ..." autocomplete="off" />
+                  <div class="row3">
+                    <div><label>Idioma</label><input id="profileIgLanguage" value="es" autocomplete="off" /></div>
+                    <div><label>País</label><input id="profileIgCountry" placeholder="CO, CR..." autocomplete="off" /></div>
+                    <div><label>Seguidores IG respaldo</label><input id="profileIgFollowers" type="number" min="0" value="0" /></div>
+                  </div>
+                </section>
+                <section class="card subtle">
+                  <div class="card-heading"><h2>Facebook</h2><span class="section-tag">FB</span></div>
+                  <label>Cuentas o páginas de Facebook</label>
+                  <input id="profileFbUsername" placeholder="usuario o URL; varias separadas por coma" autocomplete="off" />
+                  <label>Query Id FB</label>
+                  <input id="profileFbQueryId" autocomplete="off" />
+                  <label>Query Name FB</label>
+                  <input id="profileFbQueryName" placeholder="(SM) ..." autocomplete="off" />
+                  <div class="row3">
+                    <div><label>Idioma</label><input id="profileFbLanguage" value="es" autocomplete="off" /></div>
+                    <div><label>País</label><input id="profileFbCountry" placeholder="CO, CR..." autocomplete="off" /></div>
+                    <div><label>Seguidores/alcance FB respaldo</label><input id="profileFbFollowers" type="number" min="0" value="0" /></div>
+                  </div>
+                </section>
+              </div>
+              <section class="card subtle tanda-config">
+                <div class="card-heading"><h2>Tandas</h2><span class="section-tag">Grupo y redes</span></div>
+                <p class="card-copy">Elige en qué tanda va este cliente (cada cliente va en una sola). Instagram y Facebook siempre van; marca aquí, de forma permanente, las otras redes que se monitorean para este cliente.</p>
+                <label>Tanda del cliente</label>
+                <select id="profileTanda"><option value="">Sin tanda</option><option value="Tanda 1">Tanda 1</option><option value="Tanda 2">Tanda 2</option><option value="Tanda 3">Tanda 3</option><option value="Tanda 4">Tanda 4</option><option value="Tanda 5">Tanda 5</option><option value="Tanda 6">Tanda 6</option><option value="Tanda 7">Tanda 7</option><option value="Tanda 8">Tanda 8</option><option value="Tanda 9">Tanda 9</option><option value="Tanda 10">Tanda 10</option></select>
+                <div class="tanda-redes">
+                  <label class="check"><input id="profileYtEnabled" type="checkbox" /> YouTube</label>
+                  <input id="profileYtUsername" placeholder="URL del canal o @usuario; varias separadas por coma" autocomplete="off" />
+                  <span class="hint">Consulta YouTube</span>
+                  <div class="tanda-consulta"><input id="profileYtQueryId" placeholder="Query Id" autocomplete="off" /><input id="profileYtQueryName" placeholder="Query Name (vacío = usa la de Instagram)" autocomplete="off" /></div>
+                  <label class="check"><input id="profileTtEnabled" type="checkbox" /> TikTok</label>
+                  <input id="profileTtUsername" placeholder="@usuario o URL; varias separadas por coma" autocomplete="off" />
+                  <span class="hint">Consulta TikTok</span>
+                  <div class="tanda-consulta"><input id="profileTtQueryId" placeholder="Query Id" autocomplete="off" /><input id="profileTtQueryName" placeholder="Query Name (vacío = usa la de Instagram)" autocomplete="off" /></div>
+                  <label class="check"><input id="profileLiEnabled" type="checkbox" /> LinkedIn</label>
+                  <input id="profileLiUsername" placeholder="URL de la página; varias separadas por coma" autocomplete="off" />
+                  <span class="hint">Consulta LinkedIn</span>
+                  <div class="tanda-consulta"><input id="profileLiQueryId" placeholder="Query Id" autocomplete="off" /><input id="profileLiQueryName" placeholder="Query Name (vacío = usa la de Instagram)" autocomplete="off" /></div>
+                </div>
+              </section>
+              <section class="card subtle">
+                <div class="card-heading"><h2>Seguidores por cuenta</h2><span class="section-tag">Lista</span></div>
+                <p class="card-copy">Una cuenta por línea: <code>red cuenta = seguidores</code>. Sirve para TikTok, YouTube, LinkedIn y para las segundas cuentas de cada red (donde el campo de respaldo de arriba solo cubre la principal). Se usan en el alcance de los posts y de las historias de esa cuenta.</p>
+                <textarea id="profileSeguidoresCuentas" rows="6" placeholder="tiktok @alcaldiapopayan = 120000&#10;tiktok @alcaldeejemplo = 650000&#10;youtube alcaldiapopayan = 1,2M&#10;instagram alcaldeejemplo = 3.100.000&#10;linkedin alcaldiadepopayan = 85K"></textarea>
+                <p class="hint">Redes: instagram (ig), facebook (fb), youtube (yt), tiktok (tt, tk), linkedin (lk). Acepta @usuario o el enlace, y cifras como 650.000, 85K o 1,2M.</p>
+              </section>
+              <div class="actions">
+                <button id="saveProfileBtn" class="primary-btn" type="button">Guardar cliente</button>
+                <button id="newProfileBtn" class="secondary" type="button">Nuevo</button>
+                <button id="deleteProfileBtn" class="secondary" type="button">Eliminar cliente</button>
+              </div>
+              <p class="hint" id="profileStatus">Los datos se guardan en Configuracion/perfiles_configurados.json. Los seguidores guardados son respaldo: solo se usan si la captura real viene vacía o en 0.</p>
+            </section>
+            <details class="card span-2 manual-access" id="manualAccess">
+              <summary><strong>Modo manual (emergencia)</strong><span class="hint">Solo si «Conectar» no funciona: pegar cookies y tokens a mano.</span></summary>
+              <p class="card-copy">La app llena estos datos sola al conectar una cuenta. Úsalos solo si «Conectar» no funciona: lo que pegues aquí reemplaza lo guardado al pulsar «Guardar configuración».</p>
+              <p class="card-copy"><strong>¿No sabes de dónde sale cada dato?</strong> Pregúntale al asistente (botón «Asistente», abajo a la derecha): por ejemplo, escribe «cómo pongo la cookie de TikTok» o «cookie li_at». Te da el paso a paso. Una cookie equivale a tu contraseña: no la compartas ni la pegues en chats.</p>
+              <div class="manual-grid">
+                <section class="card subtle">
+                  <div class="card-heading"><h2>Instagram · posts por perfil</h2><span class="section-tag">IG</span></div>
+                  <label>Cookie completa</label>
+                  <textarea id="cfgIgCookies" placeholder="Valor completo del header cookie: de instagram.com"></textarea>
+                  <div class="row3">
+                    <div><label>FB_DTSG</label><input id="cfgFbDtsg" type="password" /></div>
+                    <div><label>LSD</label><input id="cfgLsd" type="password" /></div>
+                    <div><label>CSRFTOKEN</label><input id="cfgCsrf" type="password" /></div>
+                  </div>
+                </section>
+                <section class="card subtle">
+                  <div class="card-heading"><h2>Facebook</h2><span class="section-tag">FB</span></div>
+                  <label>Cookie completa</label>
+                  <textarea id="cfgFbCookies" placeholder="Valor completo del header cookie: de facebook.com"></textarea>
+                  <div class="row3">
+                    <div><label>FB_DTSG</label><input id="cfgFacebookDtsg" type="password" /></div>
+                    <div><label>LSD</label><input id="cfgFacebookLsd" type="password" /></div>
+                    <div>
+                      <label>c_user / xs</label>
+                      <input id="cfgFacebookUser" type="password" placeholder="c_user" />
+                      <input id="cfgFacebookXs" type="password" placeholder="xs" style="margin-top:8px" />
+                    </div>
+                  </div>
+                  <label>Navegador para capturar comentarios</label>
+                  <select id="cfgFacebookBrowser">
+                    <option value="chrome">Chrome recomendado</option>
+                    <option value="chromium">Chromium incluido en la app</option>
+                    <option value="firefox">Firefox (solo versión de desarrollo)</option>
+                  </select>
+                </section>
+                <section class="card subtle">
+                  <div class="card-heading"><h2>LinkedIn</h2><span class="section-tag">LI</span></div>
+                  <label>Cookie li_at</label>
+                  <input id="cfgLinkedInLiAt" type="password" placeholder="Valor de la cookie li_at" autocomplete="off" />
+                  <p class="hint">F12 en linkedin.com ya con sesión → Application/Almacenamiento → Cookies → www.linkedin.com → li_at.</p>
+                  <label>Token de Apify (contactos de los comentaristas)</label>
+                  <input id="cfgApifyToken" type="password" placeholder="Token personal de Apify (opcional)" autocomplete="off" />
+                  <p class="hint">Opcional. Con el token, los contactos de cada comentarista se piden a Apify en lugar de visitar sus perfiles con tu cuenta de LinkedIn (menos riesgo de bloqueo). Se saca en console.apify.com → Settings → API &amp; Integrations. Se guarda solo en este equipo.</p>
+                </section>
+                <section class="card subtle">
+                  <div class="card-heading"><h2>TikTok</h2><span class="section-tag">TT</span></div>
+                  <label>Cookie completa de tiktok.com</label>
+                  <textarea id="cfgTiktokCookies" placeholder="Línea «cookie:» completa de tiktok.com, o solo el valor de sessionid" autocomplete="off"></textarea>
+                  <p class="hint">Opcional: la sesión de TikTok solo ayuda cuando aparecen captchas o bloqueos. Debe incluir <code>sessionid</code>. Al guardar, la sesión queda en el navegador interno de la app y aparece como conectada.</p>
+                </section>
+                <section class="card subtle">
+                  <div class="card-heading"><h2>YouTube</h2><span class="section-tag">YT</span></div>
+                  <label>Clave de API de YouTube</label>
+                  <input id="cfgYoutubeKeyManual" type="password" placeholder="Pega aquí la clave de API" autocomplete="off" />
+                  <p class="hint">YouTube no usa cookies: usa una clave de API de Google. Es la misma clave de la tarjeta de YouTube en Cuentas conectadas.</p>
+                </section>
+              </div>
+            </details>
+          </div>
+
+          <div class="actions">
+            <button id="saveConfigBtn" class="primary-btn" type="button">Guardar configuración</button>
+          </div>
+        </section>
+
+        <section class="app-panel" data-panel="tandas">
+          <div class="panel-intro">
+            <div>
+              <h2>Tandas de captura</h2>
+              <p>Elige los clientes y las redes que vas a revisar. Cada cliente corre en orden: historias de Instagram, historias de Facebook y luego las redes con enlaces (YouTube, TikTok y LinkedIn), con el post y sus comentarios.</p>
+            </div>
+            <span class="section-tag">Varios clientes</span>
+          </div>
+
+          <div class="module-layout">
+            <section class="card accent">
+              <div class="card-heading"><h2>1 · Clientes de la tanda</h2><span class="section-tag" id="tandaContador">0 seleccionados</span></div>
+              <div class="tanda-herramientas">
+                <button class="secondary" id="tandaTodosBtn" type="button">Todos</button>
+                <button class="secondary" id="tandaNingunoBtn" type="button">Ninguno</button>
+              </div>
+              <div class="tanda-grupos" id="tandaGrupos"></div>
+              <div id="tandaClientes" class="tanda-clientes"><p class="hint">Cargando clientes...</p></div>
+              <label>Máximo de comentarios por post</label>
+              <input id="tandaMaxComentarios" type="number" min="1" value="1000" />
+              <label class="checkbox-label"><input id="tandaOmitirRepetidos" type="checkbox" checked /> Omitir lo que ya salió en tandas anteriores</label>
+              <p class="hint">Historias, posts y comentarios ya capturados de cada cliente no se vuelven a incluir en el Excel. Si un post ya salió pero tiene comentarios nuevos, aparece solo con esos comentarios. Desmárcalo para capturarlo todo otra vez. TikTok y YouTube: nunca se traen posts de más de 48 horas; marcado, si el último capturado es de esas 48 horas, solo los publicados después de él.</p>
+              <label for="tandaHistoriasDesde">Historias de Instagram y Facebook</label>
+              <select id="tandaHistoriasDesde">
+                <option value="instagram" selected>Capturar Instagram y copiar a Facebook (recomendado)</option>
+                <option value="facebook">Capturar Facebook y copiar a Instagram</option>
+                <option value="ambas">Capturar las dos redes por separado</option>
+              </select>
+              <p class="hint">La copia se hace solo entre cuentas con el mismo nombre (ej. @alcaldiapopayan y AlcaldiaPopayan); las demás se capturan por separado. Instagram trae la hora real de publicación; Facebook pone la hora de captura.</p>
+              <div class="actions">
+                <button class="secondary" id="tandaPlanBtn" type="button">Ver plan</button>
+                <button class="primary-btn" id="tandaIniciarBtn" type="button">Iniciar tanda</button>
+                <button class="secondary hidden" id="tandaDetenerBtn" type="button">Detener</button>
+              </div>
+              <p class="hint" id="tandaAviso">Los pasos de un cliente van uno tras otro; si uno falla, la tanda sigue con el siguiente. Detener termina el paso en curso y no inicia los demás.</p>
+            </section>
+
+            <aside class="card subtle operator-card">
+              <div class="card-heading"><h2>Avance</h2><span class="section-tag" id="tandaEstado">Sin tanda</span></div>
+              <div id="tandaPasos" class="tanda-pasos"><p class="hint">Aquí aparecen los pasos al ver el plan o iniciar la tanda.</p></div>
+              <pre id="tandaLog" class="tanda-log hidden"></pre>
+              <p id="tandaResultado" class="hint"></p>
+              <div id="tandaAlertas"></div>
+              <div class="actions"><button class="secondary hidden" id="tandaCarpetaBtn" type="button">Abrir carpeta de resultados</button></div>
+            </aside>
+          </div>
+
+          <section class="card accent" id="programacionCard" style="margin-top:18px">
+            <div class="card-heading"><h2>Programar todas las tandas</h2><span class="section-tag" id="progEtiqueta">Sin programar</span></div>
+            <p class="card-copy">Corre todas las tandas solas, una tras otra (Tanda 1, Tanda 2, …), con todos sus clientes y redes. Entre una tanda y la siguiente espera los minutos que elijas y, durante esa espera, reconecta Instagram y Facebook para renovar la sesión. La app debe quedar abierta y el PC encendido; mientras corre, Windows no suspende el equipo.</p>
+            <div class="row">
+              <div>
+                <label for="progHora">Hora de inicio (hora de este PC)</label>
+                <input id="progHora" type="time" value="05:00" />
+              </div>
+              <div>
+                <label for="progIntervalo">Espera entre tandas (minutos)</label>
+                <input id="progIntervalo" type="number" min="0" max="240" value="15" />
+              </div>
+            </div>
+            <label class="checkbox-label"><input id="progDiaria" type="checkbox" checked /> Repetir todos los días a esta hora</label>
+            <label for="progCarpeta">Guardar las tandas en</label>
+            <input id="progCarpeta" type="text" placeholder="Carpeta donde quedan las tandas" />
+            <p class="hint" id="progTandas"></p>
+            <div class="actions">
+              <button class="primary-btn" id="progProgramarBtn" type="button">Programar</button>
+              <button class="secondary" id="progAhoraBtn" type="button">Iniciar ahora</button>
+              <button class="secondary" id="progCancelarBtn" type="button">Cancelar programación</button>
+              <button class="secondary hidden" id="progDetenerBtn" type="button">Detener</button>
+            </div>
+            <p class="hint status-box" id="progEstado">Cargando...</p>
+            <pre id="progLog" class="tanda-log hidden"></pre>
+          </section>
+        </section>
+
+        <section class="app-panel" data-panel="stories">
+          <div class="panel-intro">
+            <div>
+              <h2>Extractor de historias</h2>
+              <p>Descarga las imágenes y videos originales en orden, analiza su contenido y genera el reporte temático alineado con cada archivo.</p>
+            </div>
+            <span class="section-tag">Instagram / Facebook</span>
+          </div>
+
+          <div class="process-strip" aria-label="Flujo de captura de historias">
+            <div class="process-step"><b>1</b><div><strong>Selecciona cuenta</strong><span>Elige cliente o escribe usuario/página.</span></div></div>
+            <div class="process-step"><b>2</b><div><strong>Valida query</strong><span>Completa los datos del proyecto cuando sea necesario.</span></div></div>
+            <div class="process-step"><b>3</b><div><strong>Captura media</strong><span>Descarga imagen/video original y analiza texto/audio.</span></div></div>
+            <div class="process-step"><b>4</b><div><strong>Revisa resultado</strong><span>Confirma que la captura esté completa antes de continuar.</span></div></div>
+          </div>
+
+          <div class="module-layout">
+          <section class="card accent">
+            <div class="card-heading"><h2>Nueva extracción de historias</h2><span class="section-tag">Una cuenta</span></div>
+            <p class="card-copy">La cuenta debe tener historias activas y la sesión/cookies deben continuar vigentes.</p>
+            <div class="platform-badges"><span class="platform-badge">Historias</span><span class="platform-badge">OCR + audio</span><span class="platform-badge">Reporte listo</span></div>
+            <label>Plataforma</label>
+            <select id="storiesPlatform">
+              <option value="instagram_stories">Instagram historias</option>
+              <option value="facebook_stories">Facebook historias</option>
+            </select>
+            <label>Cliente configurado opcional</label>
+            <select id="storiesProfile"><option value="">Sin cliente configurado</option></select>
+            <label>Usuario o página</label>
+            <input id="storyUsername" placeholder="alcaldiapopayan" autocomplete="off" />
+            <div class="row">
+              <div>
+                <label>Query Id para Excel</label>
+                <input id="storyQueryId" placeholder="1000000001" autocomplete="off" />
+              </div>
+              <div>
+                <label>Query Name para Excel</label>
+                <input id="storyQueryName" placeholder="(SM) Institucional" autocomplete="off" />
+              </div>
+            </div>
+            <label class="check">
+              <input id="duplicateStoriesMirror" type="checkbox" />
+              Duplicar en la red contraria al finalizar
+            </label>
+            <p class="hint" id="storiesHelp">Instagram usa <code>Configuracion/Sesiones/Instagram</code>. Facebook usa <code>Configuracion/Sesiones/Facebook</code>.</p>
+            <div class="actions">
+              <button id="runStoriesBtn" class="primary-btn" type="button">Capturar historias</button>
+              <button class="secondary" id="refreshBtnStories" type="button">Actualizar archivos</button>
+            </div>
+          </section>
+
+          <aside class="card subtle operator-card">
+            <div class="card-heading"><h2>Checklist operativo</h2><span class="section-tag">Historias</span></div>
+            <div class="operator-list">
+              <div class="operator-item"><strong>Antes de capturar</strong><span>Confirma que la sesión esté guardada y que la cuenta tenga historias activas.</span></div>
+              <div class="operator-item"><strong>Durante la captura</strong><span>No cierres la ventana automática si la red social pide validar algo.</span></div>
+              <div class="operator-item"><strong>Después</strong><span>Revisa reseñas difíciles. Resource Id se genera solo en cada fila.</span></div>
+            </div>
+          </aside>
+          </div>
+
+          <section class="card hidden">
+            <div class="card-heading"><h2>Duplicar captura de historias</h2><span class="section-tag">Instagram &rarr; Facebook</span></div>
+            <p class="card-copy">Genera la versión Facebook a partir de una captura de Instagram ya existente. No vuelve a descargar archivos ni repite el análisis: copia el registro tal cual y solo cambia plataforma y URL.</p>
+            <label>Extracción de Instagram</label>
+            <select id="dupSource"><option value="">Cargando extracciones...</option></select>
+            <div class="actions">
+              <button id="loadDupRowsBtn" class="secondary" type="button">Cargar filas</button>
+              <button id="dupSelectAllBtn" class="secondary hidden" type="button">Seleccionar todas</button>
+              <button id="dupSelectedBtn" class="primary-btn" type="button" disabled>Duplicar seleccionados</button>
+            </div>
+            <div id="dupRowsBox"></div>
+            <p class="hint" id="dupStatus">Las filas ya duplicadas aparecen desmarcadas y bloqueadas para evitar duplicados del duplicado.</p>
+          </section>
+        </section>
+
+        <section class="app-panel" data-panel="comments">
+          <div class="panel-intro">
+            <div>
+              <h2>Extractor de comentarios</h2>
+              <p>Procesa uno o varios enlaces de YouTube, TikTok, Instagram o Facebook desde un mismo espacio de trabajo.</p>
+            </div>
+            <span class="section-tag">Multiplataforma</span>
+          </div>
+
+          <div class="process-strip" aria-label="Flujo de captura de comentarios">
+            <div class="process-step"><b>1</b><div><strong>Elige plataforma</strong><span>YouTube API o navegador automatizado.</span></div></div>
+            <div class="process-step"><b>2</b><div><strong>Pega URLs</strong><span>Una URL por línea para mantener orden por post.</span></div></div>
+            <div class="process-step"><b>3</b><div><strong>Ajusta scroll</strong><span>Define tiempo, intentos y respuestas.</span></div></div>
+            <div class="process-step"><b>4</b><div><strong>Exporta</strong><span>Revisa y descarga los resultados generados.</span></div></div>
+          </div>
+
+          <div class="module-layout">
+          <section class="card accent">
+            <div class="card-heading"><h2>Nueva extracción</h2><span class="section-tag">URLs o perfil</span></div>
+      <div class="platform-badges"><span class="platform-badge">YouTube</span><span class="platform-badge">TikTok</span><span class="platform-badge">Instagram</span><span class="platform-badge">Facebook</span><span class="platform-badge">LinkedIn</span></div>
+      <input id="platform" type="hidden" value="youtube" />
+      <label>Tipo de extracción</label>
+      <select id="commentsPlatform">
+        <option value="youtube">YouTube comentarios</option>
+        <option value="tiktok">TikTok comentarios</option>
+        <option value="instagram_comments">Instagram comentarios</option>
+        <option value="facebook">Facebook comentarios</option>
+        <option value="linkedin">LinkedIn comentarios</option>
+      </select>
+      <label>Cliente configurado opcional</label>
+      <select id="commentsProfile"><option value="">Sin cliente configurado</option></select>
+
+      <div id="urlBlock">
+        <label>URLs a extraer — una por línea</label>
+        <textarea id="urls" placeholder="https://www.youtube.com/watch?v=..."></textarea>
+      </div>
+      <div class="row">
+        <div>
+          <label>Query Id para Excel</label>
+          <input id="commentsQueryId" placeholder="Automático si eliges cliente" autocomplete="off" />
+        </div>
+        <div>
+          <label>Query Name para Excel</label>
+          <input id="commentsQueryName" placeholder="Automático si eliges cliente" autocomplete="off" />
+        </div>
+      </div>
+
+      <div id="profileBlock" class="hidden">
+        <label>Usuario de Instagram</label>
+        <input id="username" placeholder="bancoaliado" />
+        <div class="row3" id="profileFilters">
+          <div><label>Desde</label><input id="startDate" type="date" value="2026-01-01" /></div>
+          <div><label>Hasta</label><input id="endDate" type="date" /></div>
+          <div>
+            <label>Contenido</label>
+            <select id="contentType">
+              <option value="ambos">Posts y reels</option>
+              <option value="post">Solo posts</option>
+              <option value="reel">Solo reels</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div id="orderBlock">
+          <label>Orden YouTube</label>
+          <select id="order">
+            <option value="time">Más recientes</option>
+            <option value="relevance">Más relevantes</option>
+          </select>
+        </div>
+        <div>
+          <label>Máximo por URL opcional</label>
+          <input id="maxComments" type="number" min="1" placeholder="Sin límite" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Tiempo máximo por URL</label>
+          <input id="timeoutSeconds" type="number" min="20" value="90" />
+        </div>
+        <div>
+          <label>Intentos de scroll automático</label>
+          <input id="scrollAttempts" type="number" min="5" value="40" />
+        </div>
+      </div>
+
+      <label class="check">
+        <input id="includeReplies" type="checkbox" checked />
+        Incluir respuestas cuando el scraper las pueda capturar
+      </label>
+
+      <p class="hint" id="platformHelp"></p>
+      <div class="actions">
+        <button id="runBtn" class="primary-btn" type="button">Ejecutar extracción</button>
+        <button class="secondary" id="refreshBtn" type="button">Actualizar archivos</button>
+      </div>
+      <p class="hint">Tip: deja abierta la ventana automática mientras termina el proceso. Si una red social muestra captcha, bloqueo o sesión vencida, el panel de Estado lo reportará.</p>
+          </section>
+
+          <aside class="card subtle operator-card">
+            <div class="card-heading"><h2>Buenas prácticas</h2><span class="section-tag">Comentarios</span></div>
+            <div class="operator-list">
+              <div class="operator-item"><strong>URLs directas</strong><span>Evita enlaces del inicio/feed; usa el enlace exacto del post, reel o video.</span></div>
+              <div class="operator-item"><strong>Facebook</strong><span>Si abre modal, espera a que la app estabilice el post antes de intervenir.</span></div>
+              <div class="operator-item"><strong>TikTok</strong><span>Con muchos comentarios, aumenta scroll y activa respuestas cuando sea necesario.</span></div>
+            </div>
+          </aside>
+          </div>
+        </section>
+
+        <section class="app-panel" data-panel="posts">
+          <div class="panel-intro">
+            <div>
+              <h2>Extractor de posts y reels por perfil</h2>
+              <p>Captura publicaciones visibles por perfil y organiza los resultados en un flujo claro y unificado.</p>
+            </div>
+            <span class="section-tag">Instagram / Facebook</span>
+          </div>
+
+          <div class="process-strip" aria-label="Flujo de captura de posts y reels">
+            <div class="process-step"><b>1</b><div><strong>Perfil</strong><span>Escribe usuario o URL del perfil.</span></div></div>
+            <div class="process-step"><b>2</b><div><strong>Rango</strong><span>Define fechas y tipo de contenido.</span></div></div>
+            <div class="process-step"><b>3</b><div><strong>Captura</strong><span>Extrae publicaciones visibles sin mezclar comentarios.</span></div></div>
+            <div class="process-step"><b>4</b><div><strong>Resultado</strong><span>Revisa y descarga los archivos generados.</span></div></div>
+          </div>
+
+          <div class="module-layout">
+          <section class="card accent">
+            <div class="card-heading"><h2>Nueva extracción de posts</h2><span class="section-tag">Perfil</span></div>
+            <div class="platform-badges"><span class="platform-badge">Posts</span><span class="platform-badge">Reels</span><span class="platform-badge">Por perfil</span></div>
+            <label>Plataforma</label>
+            <select id="postsPlatform">
+              <option value="auto_posts">Detectar por URL/usuario</option>
+              <option value="instagram_posts">Instagram posts/reels</option>
+              <option value="facebook_posts">Facebook posts/reels</option>
+            </select>
+            <label>Modo de captura</label>
+            <select id="postsMode">
+              <option value="posts_only">Solo Posts</option>
+              <option value="posts_comments">Posts + Comentarios</option>
+            </select>
+            <p class="hint" id="postsModeHelp"></p>
+            <label>Cliente configurado opcional</label>
+            <select id="postsProfile"><option value="">Sin cliente configurado</option></select>
+            <label>Usuario, perfil o URL</label>
+            <input id="postsUsername" placeholder="bancoaliado o https://www.facebook.com/pagina" />
+            <div class="row3">
+              <div><label>Desde</label><input id="postsStartDate" type="date" value="2026-01-01" /></div>
+              <div><label>Hasta</label><input id="postsEndDate" type="date" /></div>
+              <div>
+                <label>Contenido</label>
+                <select id="postsContentType">
+                  <option value="ambos">Posts y reels</option>
+                  <option value="post">Solo posts</option>
+                  <option value="reel">Solo reels</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>Query Id para Excel</label>
+                <input id="postsQueryId" placeholder="1000000001" autocomplete="off" />
+              </div>
+              <div>
+                <label>Query Name para Excel</label>
+                <input id="postsQueryName" placeholder="(SM) Institucional" autocomplete="off" />
+              </div>
+            </div>
+            <p class="hint" id="postsHelp">Instagram usa tokens de Configuración. Facebook usa la sesión guardada y Chrome por defecto.</p>
+            <div class="actions">
+              <button id="runPostsBtn" class="primary-btn" type="button">Capturar posts/reels</button>
+              <button class="secondary" id="refreshBtnPosts" type="button">Actualizar archivos</button>
+            </div>
+          </section>
+
+          <aside class="card subtle operator-card">
+            <div class="card-heading"><h2>Notas del flujo</h2><span class="section-tag">Posts</span></div>
+            <div class="operator-list">
+              <div class="operator-item"><strong>No son comentarios</strong><span>Este módulo captura publicaciones/reels; los comentarios van en su sección.</span></div>
+              <div class="operator-item"><strong>Cliente configurado</strong><span>Si eliges cliente, la app completa Query Id y Query Name según la red.</span></div>
+              <div class="operator-item"><strong>Resultado</strong><span>Los archivos quedan organizados automáticamente al finalizar.</span></div>
+            </div>
+          </aside>
+          </div>
+        </section>
+
+        <section class="app-panel" data-panel="urls">
+          <div class="panel-intro">
+            <div>
+              <h2>Menciones desde una lista de URLs</h2>
+              <p>Pega enlaces sueltos (notas de prensa, publicaciones, cualquier página web) y genera el Excel de menciones sin buscar por perfil.</p>
+            </div>
+            <span class="section-tag">Cualquier URL</span>
+          </div>
+
+          <div class="process-strip" aria-label="Flujo de menciones por URL">
+            <div class="process-step"><b>1</b><div><strong>Pega URLs</strong><span>Una por línea, de cualquier sitio.</span></div></div>
+            <div class="process-step"><b>2</b><div><strong>Captura</strong><span>Vantia visita cada una y saca título, texto, autor y fecha.</span></div></div>
+            <div class="process-step"><b>3</b><div><strong>Resultado</strong><span>Un Excel de menciones, una fila por URL.</span></div></div>
+          </div>
+
+          <div class="module-layout">
+          <section class="card accent">
+            <div class="card-heading"><h2>Nueva extracción por URL</h2><span class="section-tag">Prensa, web y redes</span></div>
+            <label>URLs a procesar — una por línea</label>
+            <textarea id="urlsListInput" placeholder="https://www.ejemplo.com/noticia-1&#10;https://www.instagram.com/p/...&#10;https://www.facebook.com/share/p/...&#10;https://www.youtube.com/watch?v=..."></textarea>
+            <p class="hint">Puedes mezclar notas de prensa, páginas web y enlaces de Instagram, Facebook y YouTube: Vantia reconoce cada uno y trae su fecha real de publicación, el autor o la cuenta y sus seguidores. Los enlaces de Facebook tardan unos segundos más (se abren sin sesión para leer su fecha).</p>
+            <div class="row">
+              <div>
+                <label>Query Id para Excel</label>
+                <input id="urlsQueryId" placeholder="Automático si eliges cliente" autocomplete="off" />
+              </div>
+              <div>
+                <label>Query Name para Excel</label>
+                <input id="urlsQueryName" placeholder="Automático si eliges cliente" autocomplete="off" />
+              </div>
+            </div>
+            <label>Cliente configurado opcional</label>
+            <select id="urlsProfile"><option value="">Sin cliente configurado</option></select>
+            <p class="hint">No necesita sesión ni navegador: es una petición web normal por URL, así que es rápido. No todos los sitios publican autor o fecha en sus etiquetas — esos campos pueden quedar vacíos y se completan a mano si hace falta.</p>
+            <div class="actions">
+              <button id="runUrlsBtn" class="primary-btn" type="button">Generar Excel desde URLs</button>
+              <button class="secondary" id="refreshBtnUrls" type="button">Actualizar archivos</button>
+            </div>
+          </section>
+
+          <aside class="card subtle operator-card">
+            <div class="card-heading"><h2>Notas del flujo</h2><span class="section-tag">Menciones URL</span></div>
+            <div class="operator-list">
+              <div class="operator-item"><strong>No es un scraper de redes</strong><span>Sirve para cualquier página web, no solo redes sociales.</span></div>
+              <div class="operator-item"><strong>Título vs. texto</strong><span>El título sale del titular de la nota; el texto, de su resumen/descripción.</span></div>
+              <div class="operator-item"><strong>Sitios con protección</strong><span>Algunos sitios bloquean peticiones automáticas; esas filas quedan solo con la URL.</span></div>
+            </div>
+          </aside>
+          </div>
+        </section>
+
+        <section class="app-panel" data-panel="videos">
+          <div class="panel-intro">
+            <div>
+              <h2>Videos</h2>
+              <p>Descarga videos de YouTube, divídelos en partes y comprímelos a un tamaño máximo. Todo queda en la carpeta Videos de tus extracciones.</p>
+            </div>
+            <span class="section-tag">FFmpeg + yt-dlp</span>
+          </div>
+          <div class="config-grid">
+            <section class="card">
+              <div class="card-heading"><h2>1 · Descargar de YouTube</h2><span class="section-tag" id="videosYtdlpTag">yt-dlp</span></div>
+              <label>Enlace del video</label>
+              <input id="videosUrl" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" />
+              <label>Formato</label>
+              <select id="videosFormato">
+                <option value="video:720">Video 720p (recomendado)</option>
+                <option value="video:1080">Video 1080p</option>
+                <option value="video:480">Video 480p (más liviano)</option>
+                <option value="audio:0">Solo audio (MP3)</option>
+              </select>
+              <label class="checkbox-label"><input id="videosDescargarYProcesar" type="checkbox" /> Al terminar, dividir y comprimir con las opciones de la derecha</label>
+              <div class="actions compact-actions">
+                <button class="primary-btn" id="videosDescargarBtn" type="button">Descargar</button>
+                <button class="secondary" id="videosYtdlpBtn" type="button">Instalar yt-dlp</button>
+              </div>
+              <p class="hint">Descarga solo contenido propio, con licencia libre o con permiso del autor, según los términos de YouTube. yt-dlp se descarga la primera vez desde su página oficial.</p>
+            </section>
+            <section class="card">
+              <div class="card-heading"><h2>2 · Dividir y comprimir</h2><span class="section-tag">FFmpeg</span></div>
+              <label>Archivo</label>
+              <select id="videosArchivo"><option value="">Elige un video de la carpeta Videos…</option></select>
+              <input id="videosRuta" placeholder="…o pega la ruta completa de otro video del equipo" autocomplete="off" style="margin-top:8px" />
+              <div class="row3">
+                <div><label>Partes</label><input id="videosPartes" type="number" min="1" max="50" value="1" /></div>
+                <div><label>Máx. MB por parte</label><input id="videosTamano" type="number" min="1" placeholder="Sin límite" /></div>
+                <div><label>Resolución</label>
+                  <select id="videosAltura"><option value="720">Hasta 720p</option><option value="1080">Hasta 1080p</option><option value="480">480p</option><option value="360">360p</option></select>
+                </div>
+              </div>
+              <div class="actions compact-actions">
+                <button class="primary-btn" id="videosProcesarBtn" type="button">Dividir / comprimir</button>
+              </div>
+              <p class="hint">Las partes quedan del mismo largo. Si el video trae menos imagen que audio (pasa con transmisiones en vivo), se completa con negro para no perder audio.</p>
+            </section>
+            <section class="card span-2">
+              <div class="card-heading"><h2>Avance</h2><span class="section-tag" id="videosEstado">Sin trabajos</span></div>
+              <pre class="logs" id="videosLog">Aquí verás el avance de la descarga o del procesamiento.</pre>
+              <div class="actions compact-actions">
+                <button class="secondary" id="videosCarpetaBtn" type="button">Abrir carpeta Videos</button>
+              </div>
+              <div id="videosArchivos"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="app-panel" data-panel="future">
+          <div class="panel-intro">
+            <div>
+              <h2>Próximos módulos</h2>
+              <p>Espacio reservado para ampliar la herramienta sin mezclar funciones ni recargar el panel principal.</p>
+            </div>
+            <span class="section-tag">Hoja de ruta</span>
+          </div>
+          <div class="future-grid">
+            <article class="card subtle future-card">
+              <div class="future-icon">▶</div>
+              <h3>Videos</h3>
+              <p>Descarga videos de YouTube, divídelos en partes y comprímelos a un tamaño máximo.</p>
+              <div class="actions compact-actions">
+                <button class="primary-btn" type="button" data-jump-panel="videos">Abrir Videos</button>
+              </div>
+            </article>
+            <article class="card subtle future-card">
+              <div class="future-icon">FB</div>
+              <h3>Facebook</h3>
+              <p>Extractor activo de comentarios y publicaciones mediante sesión local.</p>
+            </article>
+            <article class="card subtle future-card">
+              <div class="future-icon">HL</div>
+              <h3>Highlights</h3>
+              <p>Descarga y análisis de historias destacadas de perfiles de Instagram.</p>
+            </article>
+            <article class="card subtle future-card">
+              <div class="future-icon">+</div>
+              <h3>Nueva plataforma</h3>
+              <p>Base visual preparada para añadir otros extractores en el futuro.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="activity-area" id="activityArea">
+          <div class="activity-grid">
+            <section class="card subtle">
+              <div class="card-heading">
+                <h2>Estado de la extracción</h2>
+                <div class="status">
+                  <span id="dot" class="dot"></span><span id="statusText">Listo</span>
+                  <span id="jobTimer" class="job-timer" hidden></span>
+                </div>
+              </div>
+              <div id="jobProgress" class="job-progress" hidden></div>
+              <pre id="logs">Esperando una extracción...</pre>
+              <div id="resultLink"></div>
+            </section>
+
+            <section class="card subtle">
+              <div class="card-heading"><h2>Archivos generados</h2><span class="section-tag">Últimos resultados</span></div>
+              <div id="files"></div>
+              <div id="preview"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="support-widget">
+    <section class="support-panel" id="supportPanel" aria-label="Asistente Vantia">
+      <div class="support-ambient" aria-hidden="true"></div>
+      <header class="support-header support-header-v2">
+        <div class="support-identity">
+          <div class="support-avatar" aria-hidden="true"><span>V</span></div>
+          <div>
+            <strong>Vantia Assistant</strong>
+            <span><i class="support-online-dot"></i> Asistente operativo</span>
+          </div>
+        </div>
+        <button class="support-close" id="supportCloseBtn" type="button" aria-label="Cerrar asistente">×</button>
+      </header>
+
+      <div class="support-conversation">
+        <div class="support-message assistant-message">
+          <span class="message-label">Vantia</span>
+          <p>¿Qué quieres hacer? Puedo guiarte directamente dentro de la aplicación.</p>
+        </div>
+
+        <div class="support-quick-section">
+          <span class="support-section-label">Acciones rápidas</span>
+          <div class="support-action-grid">
+            <button class="support-action" type="button" data-guide="comentarios_fb"><b>01</b><span>Comentarios</span></button>
+            <button class="support-action" type="button" data-guide="historias"><b>02</b><span>Historias</span></button>
+            <button class="support-action" type="button" data-guide="posts"><b>03</b><span>Posts / Reels</span></button>
+            <button class="support-action" type="button" data-guide="clientes"><b>04</b><span>Clientes</span></button>
+            <button class="support-action" type="button" data-guide="config_fb"><b>05</b><span>Sesión Facebook</span></button>
+            <button class="support-action" type="button" data-guide="excel"><b>06</b><span>Archivos</span></button>
+            <button class="support-action" type="button" data-guide="tandas"><b>07</b><span>Tandas</span></button>
+          </div>
+        </div>
+
+        <div class="support-tools">
+          <button class="secondary" id="supportDiagBtn" type="button">¿Qué pasó?</button>
+          <button class="secondary" id="supportCopyBtn" type="button">Copiar diagnóstico</button>
+        </div>
+        <div class="support-answer" id="supportAnswer">Escribe tu pregunta, elige una guía o pulsa «¿Qué pasó?» para revisar el último error.</div>
+        <div id="supportExtras" class="support-extras"></div>
+      </div>
+
+      <div class="support-composer">
+        <textarea id="supportQuestion" rows="1" placeholder="Escribe tu pregunta..."></textarea>
+        <button class="support-send" id="supportAskBtn" type="button" aria-label="Enviar pregunta">↗</button>
+      </div>
+    </section>
+
+    <button class="support-bot support-launcher-v2" id="supportBotBtn" type="button" title="Abrir asistente" aria-label="Abrir asistente Vantia">
+      <span class="launcher-orb"></span>
+      <span class="launcher-label">Asistente</span>
+      <span class="launcher-arrow">↗</span>
+    </button>
+  </div>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/tandas.js"></script>
+  <script src="/static/videos.js"></script>
+  <script src="/static/soporte.js"></script>
+</body>
+</html>

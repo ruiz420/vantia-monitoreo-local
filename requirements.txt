@@ -1,0 +1,13 @@
+playwright
+requests
+pillow
+pytesseract
+faster-whisper
+truststore
+rapidocr
+onnxruntime
+openpyxl
+google-api-python-client
+rapidfuzz
+wordfreq
+trafilatura

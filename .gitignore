@@ -1,0 +1,91 @@
+# Entornos / cache Python
+.venv/
+_sistema/.venv/
+env/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configuración sensible local
+.env
+.envrc
+config_local.json
+Configuracion/config_local.json
+Configuracion/perfiles_configurados.json
+Configuracion/Sesiones/
+sesion_instagram/
+sesion_facebook/
+sesion_tiktok/
+
+# Extracciones y datos generados
+Extracciones/
+*.csv
+*.xlsx
+*.xls
+*.mp4
+*.wav
+
+# Depuración / temporales
+debug_*.json
+*_motivo_fallo.txt
+_tmp_tests/
+_frames/
+_review_queue/
+*.log
+.cache/
+.pytest_cache/
+.ruff_cache/
+
+# Build / distribución
+build/
+dist/
+*.egg-info/
+*.egg
+*.spec
+!packaging/vantia.spec
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tempCodeRunnerFile.py
+
+# Refuerzo Fase 1 (auditoria de seguridad) — perfiles de navegador y
+# bases de sesion, en cualquier ruta del proyecto, no solo en
+# Configuracion/Sesiones/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+state.json
+key3.db
+key4.db
+cert9.db
+logins.json
+signons.sqlite
+formhistory.sqlite
+places.sqlite
+cookies.sqlite
+PerfilesNavegador/
+
+# Estado interno de las tandas y preguntas sin respuesta del asistente (datos locales)
+Configuracion/Tandas/
+Configuracion/soporte_sin_respuesta.jsonl
+
+# Construcción del ejecutable/instalador (packaging/construir.py)
+packaging/salida/
+packaging/build/
+packaging/dist/
+
+# Respaldos locales de clientes y datos de uso (nunca al repositorio)
+Configuracion/perfiles_configurados*.json
+Configuracion/cache_perfiles_instagram.json
+Configuracion/uso_diario.json
+Configuracion/perfiles_iniciales.json
+Configuracion/semilla_sesiones/
+Registros/
+WebView/
+url_activa.txt

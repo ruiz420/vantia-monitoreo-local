@@ -1,0 +1,6 @@
+# Solo para construir Vantia Monitoreo.exe y su instalador (packaging/construir.py).
+# Los usuarios finales no necesitan nada de esto.
+pyinstaller
+pywebview
+pystray
+pytest
